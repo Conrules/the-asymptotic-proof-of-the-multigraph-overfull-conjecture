@@ -1,0 +1,847 @@
+\documentclass[preprint,11pt,numbers]{elsarticle-arxiv}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,indentfirst,etoolbox,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}\pdfgentounicode=1
+\fi
+\pdfstringdefDisableCommands{\def\fnref#1{}}
+\setcitestyle{square,comma}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{label=(\arabic*),itemsep=2pt,topsep=4pt}
+\patchcmd{\abstract}{\par\medskip\noindent\unskip\ignorespaces}{\par\medskip\ignorespaces}{}{}
+\newcommand{\papertitle}{The Asymptotic Proof of the Multigraph Overfull Conjecture}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\begin{document}
+\begin{frontmatter}
+\title{\textbf{\Large\papertitle}}
+\author[1]{Chengshuo Qiao\fnref{equalcontrib}}
+\author[1]{Zhijun Lu\fnref{equalcontrib}}
+\author[1]{Qirui Ying\fnref{equalcontrib}}
+\fntext[equalcontrib]{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}
+\affiliation[1]{organization={School of Mathematics and Statistics},
+ addressline={Shandong University},city={Weihai},postcode={264209},
+ state={Shandong},country={China}}
+\begin{abstract}
+In 2012, Stiebitz, Scheide, Toft and Favrholdt conjectured that a loopless multigraph of order \(n\), maximum degree \(\Delta\) and maximum edge multiplicity \(\mu\) with \(3\Delta>\mu n\) has a proper \(\Delta\)-edge-coloring if and only if it contains no \(\Delta\)-overfull subgraph. Here a subgraph \(H\) is \(\Delta\)-overfull if \(|E(H)|>\Delta\lfloor\frac{|V(H)|}{2}\rfloor\).
+In this paper, we prove this conjecture asymptotically. For all sufficiently large \(n\), the equivalence holds whenever \(4\Delta\geq\mu n\), with an order threshold independent of \(\mu\). For regular multigraphs the asymptotic degree threshold is \(\frac{\mu n}{5}\). We embed the given graph in a regular multigraph while preserving its odd-set inequalities, then partition the edges into subgraphs that can be colored from prescribed sets of colors at their vertices. Expansions of the Petersen graph show that the coefficients \(\frac{1}{4}\) and \(\frac{1}{5}\) are best possible for every fixed positive multiplicity.
+\end{abstract}
+\begin{keyword}
+\textit{Edge coloring \sep overfull subgraph \sep loopless multigraph \sep \(1\)-factorization}
+\end{keyword}
+\end{frontmatter}
+\thispagestyle{plain}
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+\subsection{Preliminaries}
+All multigraphs are finite and loopless. We count parallel edges separately in degrees, cuts and edge sets. Write \(\mu(G)\) for the maximum number of edges joining a pair of distinct vertices, with \(\mu(G)=0\) if \(G\) is edgeless. For a multigraph \(H\) and a set \(X\subseteq V(H)\), let \(e_H(X)\) be the number of edges with both ends in \(X\), and let \(\partial_H X\) be the set of edges with exactly one end in \(X\). For disjoint sets \(X,Y\), let \(e_H(X,Y)\) count the edges between them. We write \(e(H)=|E(H)|\).
+
+A proper \(q\)-edge-coloring assigns a color from \([q]=\{1,\ldots,q\}\) to each edge so that incident edges have distinct colors. The chromatic index \(\chi'(G)\) is the least such \(q\). A \emph{\(1\)-factor} is a perfect matching. In a \(q\)-regular multigraph, a proper \(q\)-edge-coloring is equivalent to a partition of the edges into \(q\) perfect matchings, called a \emph{\(1\)-factorization}.
+
+A subgraph \(H\) is \emph{\(q\)-overfull} if \(e(H)>q\lfloor\frac{|V(H)|}{2}\rfloor\). Every color class on \(H\) is a matching, so the presence of a \(q\)-overfull subgraph precludes a proper \(q\)-edge-coloring of \(G\). If \(\Delta(G)\le q\), a set \(X\) of even size satisfies \(2e_G(X)\le q|X|\). For odd \(X\), the induced subgraph \(G[X]\) has the largest number of edges among all subgraphs on \(X\). Hence the absence of a \(q\)-overfull subgraph is equivalent to the inequalities
+\begin{equation}\label{eq:odd-condition}
+  2e_G(X)\le q(|X|-1)\qquad (X\subseteq V(G),\ |X|\ {\rm odd}).
+\end{equation}
+
+\subsection{The conjecture and the main results}
+In 1986, Chetwynd and Hilton conjectured that in a simple graph of order \(n\) and maximum degree \(\Delta>\frac{n}{3}\), the presence of a \(\Delta\)-overfull subgraph is the only obstruction to a proper \(\Delta\)-edge-coloring \cite{CH}. In 2012, Stiebitz, Scheide, Toft and Favrholdt proposed the following version for multigraphs.
+
+\begin{conjecture}[\cite{Stiebitz}]\label{conj:overfull}
+Let \(G\) be a loopless multigraph of order \(n\) and maximum degree \(\Delta>\frac{\mu(G)n}{3}\). Then \(\chi'(G)=\Delta\) if and only if \(G\) contains no \(\Delta\)-overfull subgraph.
+\end{conjecture}
+
+For multigraphs of sufficiently large even order, Plantholt and Shan established the conclusion under the minimum-degree hypothesis \(\delta(G)\ge (1+\varepsilon)\frac{\mu(G)n}{2}\) for each fixed \(0<\varepsilon<1\). They also proved that a regular multigraph of such order and degree at least \(\mu(G)(\frac{n}{2}+18)\) has a \(1\)-factorization \cite{PS}. For sufficiently large simple graphs, Chen, Folz and Shan proved the conjectured equivalence for \(\Delta\ge2\lfloor\frac{n-1}{8}\rfloor\), and for \(\Delta\ge2\lfloor\frac{n}{10}\rfloor\) in the regular case \cite{CFS}. We obtain the following thresholds when parallel edges are allowed.
+
+\begin{theorem}\label{thm:main}
+There exists an absolute integer \(n_0\) such that the following holds. Let \(G\) be a loopless multigraph of order \(n\ge n_0\), maximum degree \(q\), and maximum edge multiplicity \(\mu\). If \(4q\ge\mu n\), then \(\chi'(G)=q\) if and only if \(G\) satisfies \eqref{eq:odd-condition}.
+\end{theorem}
+
+In a \(q\)-regular multigraph \(R\), the degree sum on \(X\) gives
+\begin{equation}\label{eq:regular-cut}
+ |\partial_R X|=q|X|-2e_R(X).
+\end{equation}
+Thus \eqref{eq:odd-condition} requires precisely that the cut of every odd vertex set have size at least \(q\).
+
+\begin{theorem}\label{thm:regular}
+There exists an absolute constant \(D_0\ge64\) with the following property. Let \(R\) be a \(q\)-regular loopless multigraph of even order \(N\) and maximum multiplicity at most \(\mu\), where \(\mu\) is a positive integer. Put \(D=\frac{q}{\mu}\). If \(D\ge D_0\), \(N\le5D+\frac{19}{4}\), and \(|\partial_R X|\ge q\) for every odd \(X\subseteq V(R)\), then \(R\) has a \(1\)-factorization.
+\end{theorem}
+
+For each fixed \(\mu\ge1\), the constructions in \textbf{Section~\ref{sec:sharpness}} give multigraphs satisfying \eqref{eq:odd-condition} with \(\chi'(G)=q+1\) and \(\frac{q}{\mu |V(G)|}\) tending to \(\frac{1}{4}\) from below. For regular multigraphs the corresponding ratio tends to \(\frac{1}{5}\). These examples establish sharpness of the leading coefficients.
+
+\section{The Method of the Proof}\label{sec:method}
+Suppose \(G\) satisfies \eqref{eq:odd-condition}. In a proper \(q\)-edge-coloring of a \(q\)-regular graph, every color meets every vertex exactly once. To exploit this condition, we first embed \(G\) in a \(q\)-regular multigraph. To use \textbf{Theorem~\ref{thm:regular}}, the new graph must also preserve the multiplicity bound, have no odd cut of size less than \(q\), and have order at most \(5D+\frac{19}{4}\).
+
+\textbf{Lemma~\ref{lem:completion}} obtains this order bound by adding edges between the original vertices first. A vertex that still has degree less than \(q\) belongs to a unique maximal odd set on which \eqref{eq:odd-condition} is tight. Vertices in different such sets already have multiplicity \(\mu\) between them. This bounds the total number of missing incidences. We distribute the remaining incidences among two groups of new vertices. The distribution across the two groups controls the odd cuts containing just one new vertex, for which a bound on the total number of missing incidences alone would not suffice.
+
+To color the regular graph \(R\), we follow the block and palette approach of Chen, Folz and Shan \cite{CFS}. A \emph{palette} at a vertex is the set of colors prescribed for its incident edges. Reserve one block and color the edges outside its induced subgraph first. On each remaining block, the colors still unused at each vertex form its palette. A color can be used on the prescribed vertices of a block only if their number is even. In a bipartite block it must occur equally often on the two sides. \textbf{Section~\ref{sec:boundary-colouring}} supplies a boundary coloring with the required parities, and balancing the colors gives the two-side condition.
+
+The simple-graph palette theorem cannot be applied directly to parallel edges. In \textbf{Section~\ref{app:blocks-palettes}} we split both the colors and the edges into layers. Moving edges along alternating paths adjusts the degree of each vertex in a layer to the size of its palette there. We carry out the splits so that pairs of sufficiently large multiplicity still supply many walks between the prescribed endpoints. This gives a single lower bound on the order that works for every \(\mu\). \textbf{Section~\ref{sec:regular}} combines the palette and boundary arguments, first on the vertices outside the reserved block and then on the reserved block itself.
+
+\section{A Regular Completion Preserving the Odd-Set Inequalities}\label{sec:completion}
+We first add edges without changing the vertex set. Only then do we introduce new vertices and complete their degrees. The number and placement of the new edges have to control both the order of the completion and the sizes of its odd cuts.
+
+\begin{lemma}\label{lem:completion}
+Let \(G\) be a loopless multigraph of order \(n\), maximum degree at most \(q\), and maximum multiplicity at most \(\mu\), where \(q,\mu\) are positive integers. Write \(D=\frac{q}{\mu}\). Suppose \(D\ge64\), \(n\le4D\), and \(G\) satisfies \eqref{eq:odd-condition}. Then \(G\) is a subgraph of a \(q\)-regular loopless multigraph \(R\) of even order \(N\le5D+\frac{19}{4}\). Its maximum multiplicity is at most \(\mu\), and each odd cut of \(R\) contains at least \(q\) edges.
+\end{lemma}
+
+\begin{proof}
+Add edges between distinct vertices of \(G\) as long as all degree bounds, multiplicity bounds and inequalities \eqref{eq:odd-condition} continue to hold. Let \(F\) be the resulting multigraph. For \(v\in V(F)\) and \(X\subseteq V(F)\), put
+\[
+ f(v)=q-d_F(v),\qquad f(X)=\sum_{v\in X}f(v),\qquad
+ h(X)=q|X|-2e_F(X)=f(X)+|\partial_F X|.
+\]
+Call a vertex \emph{deficient} if \(f(v)>0\), and an odd set \(X\) \emph{tight} if \(h(X)=q\).
+
+\smallskip\noindent\emph{Bounding the total deficiency.}
+For \(A,B\subseteq V(F)\), let \(I=A\cap B\), \(X=A\setminus B\), \(Y=B\setminus A\), and \(Z=V(F)\setminus(A\cup B)\). Counting the edges between these four disjoint sets gives
+\begin{align}
+ h(A)+h(B)-h(I)-h(A\cup B)&=2e_F(X,Y),\label{eq:submod}\\
+ h(A)+h(B)-h(X)-h(Y)&=2f(I)+2e_F(I,Z).\label{eq:posimod}
+\end{align}
+Consider distinct inclusion-maximal tight sets \(A,B\). If \(|I|\) were odd, both \(I\) and \(A\cup B\) would be odd. Each would have \(h\)-value at least \(q\), so \eqref{eq:submod} would make their union tight, contrary to maximality. Thus \(|I|\) is even. The differences \(X,Y\) are odd, so \eqref{eq:posimod} implies \(h(X)=h(Y)=q\) and \(f(I)=0\). As each singleton is tight, each deficient vertex belongs to a unique maximal tight set. Group the deficient vertices by this set. Each group has total deficiency at most \(q\), since \(f(A)\le h(A)=q\). Two deficient vertices in different groups have multiplicity \(\mu\) between them. Otherwise one could add an edge between them: any odd set containing both is non-tight, and \(h(X)-q=q(|X|-1)-2e_F(X)\) is an even integer for odd \(X\).
+
+For each group with at least two vertices, let \(A\) be its maximal tight set and subtract, in turn, all other maximal tight sets from it. At each step the current set \(C\) is odd and tight and contains the original deficient vertices of the group. If \(C\) met the next maximal tight set \(B\) in an odd number of vertices, \eqref{eq:submod} would make \(C\cup B\) tight. Maximality of \(B\) would then give \(C\subseteq B\), which is impossible for these deficient vertices. Hence \(C\setminus B\) is tight by \eqref{eq:posimod}, and subtraction retains all the deficient vertices of the group. The resulting sets are disjoint. Each has odd size at least three, and any such tight set \(C\) satisfies
+\[
+ q(|C|-1)=2e_F(C)\le\mu |C|(|C|-1),\qquad |C|\ge D .
+\]
+At most four such groups fit in \(n\le4D\) vertices. If \(p\) groups have just one deficient vertex each, their vertices have degree at least \(\mu(p-1)\) when \(p\ge1\). Completing the square in \(p(q+\mu-\mu p)\) now bounds the total deficiency \(B_0=f(V(F))\):
+\begin{equation}\label{eq:deficiency}
+ B_0\le4q+p(q+\mu-\mu p)\le4q+\frac{(q+\mu)^2}{4\mu}
+      =\frac{qD}{4}+\frac{9q}{2}+\frac{\mu}{4}.
+\end{equation}
+
+\smallskip\noindent\emph{Distributing the new incidences.}
+Take the least even integer \(t\ge D+2\). Introduce two sets of \(\frac{t}{2}\) new vertices. If \(n\) is odd, introduce one more vertex \(w_0\), with no neighbors in \(F\). At each old vertex \(v\), we must add \(f(v)\) incident edges. Allocate \(\lfloor\frac{f(v)}{2}\rfloor\) of their ends to each of the two sets. Each vertex of odd deficiency still has one end to allocate.
+
+In each component of \(F\), set aside one vertex of odd deficiency if their number is odd. Join the other odd-deficiency vertices in pairs by edge-disjoint paths in a spanning tree of the component. To obtain the paths, root the tree and retain a parent edge when the subtree below it contains an odd number of the vertices to be paired. The vertices of odd degree in the retained forest are exactly the designated vertices. Pair the incident edges at each vertex, leaving one incidence unpaired at each odd-degree vertex. Following these pairs decomposes the forest into the required paths. Allocate the two unassigned ends at the endpoints of each path to opposite sets. Place the ends at the vertices set aside so that the total allocations to the two sets differ by at most one.
+
+Let \(U\subseteq V(F)\) have even size and \(h(U)<q\). For each component with vertex set \(C\), the set \(U_C=U\cap C\) has even size: \(h(U)=\sum_C h(U_C)\), each summand is nonnegative, and an odd intersection would already contribute at least \(q\). On \(U_C\), only a path with one endpoint in \(U_C\), or the single vertex set aside in this component, can contribute to the difference between the two allocations. The absolute difference is therefore at most \(|\partial_F U_C|+1\). It has the parity of \(f(U_C)\), which equals that of \(|\partial_F U_C|\) since \(h(U_C)\) is even. The bound improves to \(|\partial_F U_C|\). Either set thus receives at most \(\frac{1}{2}(f(U_C)+|\partial_F U_C|)=\frac{1}{2}h(U_C)\) ends from \(U_C\), and at most \(\frac{1}{2} h(U)\) ends from \(U\).
+
+In each of the two sets, order the allocated ends consecutively by old vertex and distribute them cyclically among the \(\frac{t}{2}\) new vertices. Join each old vertex to the recipient of each of its ends. The multiplicity of an old--new pair is at most \(\lceil\frac{q+1}{t}\rceil\le\mu\). Since the two allocation totals differ by at most one, the numbers of ends received by the \(t\) vertices also differ by at most one. Their maximum is
+\[
+ c=\left\lceil\frac{B_0}{t}\right\rceil
+ \le\frac{q}{4}+5\mu<\frac{q}{2}.
+\]
+Indeed, \eqref{eq:deficiency} and \(t\ge D+2\) give \(\frac{B_0}{t}\le\frac{q}{4}+4\mu\), and \(\mu\ge1\). For every even old set \(U\) and every new vertex \(w\), including \(w_0\) if present, we now have
+\begin{equation}\label{eq:slots}
+ 2e(U,\{w\})\le h(U).
+\end{equation}
+For \(h(U)<q\) this follows from the bound on the allocation to the entire set containing \(w\). For \(h(U)\ge q\) it follows from \(2c<q\).
+
+\smallskip\noindent\emph{Completing the degrees and checking the cuts.}
+When \(w_0\) is present, distribute its \(q\) incident edges among the other \(t\) new vertices as evenly as possible, giving the larger shares first to vertices with greater remaining deficiency. Each share is at most \(\lceil\frac qt\rceil\le\mu\). The residual degrees required at the \(t\) vertices differ by at most one, are nonnegative since \(q-c>\frac{q}{2}\ge\mu\), and are at most \(q\le\mu(t-1)\). Their sum is even: \(B_0\equiv qn\pmod2\), and including \(w_0\) when \(n\) is odd subtracts a further \(q\) from \(tq-B_0\).
+
+To realize these residual degrees, choose a loopless multigraph on the \(t\) vertices with half their prescribed sum as its number of edges and multiplicity at most \(\mu\). Such a graph exists because this number is at most \(\mu\binom t2\). Among these graphs minimize the sum of squared degrees. If \(d(x)\ge d(y)+2\), there is a third vertex \(z\) with larger multiplicity to \(x\) than to \(y\). Replacing one \(xz\) edge by \(yz\) respects the multiplicity bound and reduces the sum of squares. The minimizing graph therefore has degrees differing by at most one. Their sum fixes the multiset of degrees, so we may assign them to the prescribed vertices. Denote the completed graph by \(R\).
+
+Consider an odd cut of \(R\). Its two shores are odd since \(|V(R)|\) is even. One shore contains at most \(\frac{t}{2}\) new vertices because their total number is either \(t\) or \(t+1\). Let \(U\) be the old vertices on that shore and \(k\) its number of new vertices. If \(k=0\), its cut has size \(h(U)\ge q\). If \(k=1\), then \(U\) is even and, writing \(w\) for the new vertex, the cut has size \(h(U)+q-2e(U,\{w\})\ge q\) by \eqref{eq:slots}. For \(k\ge2\) we count just the crossing edges between new vertices. Each of the \(k\) vertices has at most \(c\) old neighbors counted with multiplicity and at most \(\mu(k-1)\) incident edges to other new vertices on the shore. The cut therefore has at least \(k(q-c-\mu(k-1))\) edges. For \(2\le k\le7\) the factor in parentheses is at least \(\frac{3q}{4}-11\mu\ge\frac{q}{2}\). For \(8\le k\le\frac{t}{2}\), the inequality \(t<D+4\) gives a lower bound of \(\frac{q}{4}-6\mu\ge\frac{q}{8}\). Both estimates use \(D\ge64\).
+
+Finally, if \(n\) is even, then \(N=n+t<5D+4\). If \(n\) is odd and \(t+1-D\le\frac{19}{4}\), then \(N=n+t+1\le5D+\frac{19}{4}\). Otherwise \(t-4<D<t-4+\frac{1}{4}\). Now \(n\le4D<4(t-4)+1\), and \(n\) is odd whereas \(4(t-4)\) is even. Thus \(n\le4(t-4)-1<4D-1\). Since \(t<D+4\), this gives \(N<5D+4\).
+\end{proof}
+
+\section{Block Partitions and Prescribed Palettes}
+\label{app:blocks-palettes}
+
+We first partition a multigraph into blocks in which specified pairs of vertices are joined by many walks. We then show how to color the edges of a block when the colors available at each vertex have been prescribed. Throughout this section, distinct walks have distinct vertex sequences. Thus a pair of consecutive vertices contributes one choice to a walk even when several edges join them.
+
+\subsection{Partitioning the Weighted Double Cover}
+
+Call a block \emph{ordinary} if its graph consists of all edges induced by the block. For a \emph{bipartite block}, we specify a partition of its vertices into two sides and take all edges between the two sides as its graph. A pair of vertices is \emph{admissible} if both vertices belong to the same ordinary block, or if they belong to opposite sides of the same bipartite block. In an ordinary block the two vertices may coincide.
+
+\begin{lemma}\label{app:weighted-blocks}
+Fix \(1<K<6\) and a function \(\varepsilon(b,L)\in(0,1)\) for \(0<b\le1\) and odd integers \(L\ge3\). There are a constant \(\zeta>0\) and a finite set \(\mathcal L\) of such pairs \((b,L)\), depending only on \(K\) and \(\varepsilon\), with the following property. Let \(H\) be a loopless multigraph of order \(n\), maximum degree at most \(q\), and maximum multiplicity at most \(\mu\), where \(\mu\ge1\) is an integer. Suppose that
+\[
+ D=\frac{q}{\mu},\qquad \frac{n}{K}\le D\le 2n,\qquad
+ \sum_{v\in V(H)}(q-d_H(v))\le\zeta\mu n^2 .
+\]
+There are a partition \(V(H)=U\sqcup V_1\sqcup\cdots\sqcup V_k\), block graphs \(H_i\) on the \(V_i\), a pair \((b,L)\in\mathcal L\), and a real number \(0\le h\le\varepsilon(b,L)n\) such that the following statements hold.
+\begin{enumerate}
+\item \(|U|\le h\) and \(\delta(H_i)\ge q-\mu h\) for every \(i\).
+\item Counting each ordinary block once and each bipartite block twice gives at most \(\lfloor K\rfloor\) in total. If \(D>\frac{n}{3}\), this total is at most three.
+\item Set \(\beta=b^{\frac{1}{L-1}}\). In each \(H_i\), retain the pairs of vertices joined by at least \(\beta\mu\) edges and form the simple graph on those pairs. For every admissible ordered pair \((u,v)\) in \(V_i\), this graph contains at least \(bn^{L-1}\) walks of length \(L\) from \(u\) to \(v\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each pair \(x,y\) of distinct vertices, let \(w(x,y)\) be its multiplicity divided by \(\mu\). In the bipartite double cover the two copies of \(x\) are \(x^+,x^-\). Give the edges \(x^+y^-,x^-y^+\) weight \(w(x,y)\) whenever \(w(x,y)>0\). Let \(\sigma\) interchange the two copies of every vertex. Each copy of \(x\) has weighted degree \(\frac{d_H(x)}{\mu}\le\min(D,n)\). Summing its deficit from \(D\) over the cover gives at most \(2\zeta n^2\).
+
+Write \(j_*=\lfloor K\rfloor+1\). We choose \(0<t_0<\cdots<t_{20}<\min\{10^{-6},\frac{1}{K}-\frac{1}{6}\}\) in reverse order. Once \(t_i\) has been fixed, set \(g_i=\frac{t_i}{16}\), let \(L_i\) be the least odd integer at least \(\frac{8}{t_i}+5\), and put \(b_i=(\frac{g_i}{2})^{L_i-1}\). Choose \(t_{i-1}\) so that
+\[
+ 18\sqrt{t_{i-1}}<
+ \min\left\{\frac{t_i}{8},\varepsilon(b_i,L_i),\frac{1}{100},
+ \frac{\frac{1}{K}-\frac{1}{j_*}}{2},\frac{\frac{1}{K}-\frac{1}{6}}{2}\right\}.
+\]
+Take \(\zeta=\frac{t_0}{2}\) and \(\mathcal L=\{(b_i,L_i):1\le i\le20\}\).
+
+Start with all cover vertices in one part. After \(j\) refinements, split a part if it has a cut with at least \(\frac{n}{40}\) vertices on each side and total edge weight less than \(t_{j+1}n^2\). Split its image under \(\sigma\) along the image of the same cut. When these are cuts of the same part, take their common refinement. Thus \(\sigma\) permutes the parts at every step. The weight of edges newly separated in one refinement is at most \(2t_{j+1}n^2\). If \(d^w_{\rm in}(z)\) counts only the weight of edges from \(z\) to its current part, then each newly separated edge contributes its weight to the loss at both ends. Consequently, for \(0\le j\le20\),
+\[
+ \sum_z(D-d^w_{\rm in}(z))
+ \le t_0n^2+4n^2\sum_{i=1}^jt_i\le81t_jn^2.
+\]
+In a part of size at most \(\frac{n}{10}\), each vertex has deficit greater than \(\frac{n}{15}\) since \(D>\frac{n}{6}\) and each weight is at most one. Thus all such parts together contain fewer than \(1215t_jn<\frac{n}{40}\) vertices. After a refinement, each side of each cut used in that step therefore contains a part of size greater than \(\frac{n}{10}\). Every split part is replaced by at least two parts of that size. Since the cover has \(2n\) vertices, fewer than twenty such parts can coexist. Hence the process stops after \(j<20\) refinements.
+
+Set \(t=t_{j+1}\), \(g=\frac{t}{16}\), \(s=9\sqrt{t_j}\), and \(h=2sn\). Delete the vertices of internal deficit greater than \(sn\). By the deficit bound there are at most \(sn\) deletions. The deleted set is invariant under \(\sigma\) and contains every part of size at most \(\frac{n}{10}\). After deletion, each remaining vertex has weighted degree at least \(D-2sn=D-h\) within its part. Any cut of a remaining part with at least \(\frac{n}{40}\) vertices on each side has weight at least \(\frac{tn^2}{2}\). Indeed, extend it to the former part by placing the deleted vertices on one side. Its former weight was at least \(tn^2\) by the stopping rule, and at most \(sn^2\) edge weight was lost.
+
+Consider a remaining part with positive and negative sides \(A,B\). For \(S\subseteq A\), let \(T\subseteq B\) consist of vertices with at least \(gn\) weight into \(S\). Write \(w(X,Y)\) for the weight between sets and \(d^w\) for weighted degree within this part. If \(|S|,|A\setminus S|\ge \frac{n}{40}\), the cut with one side \(S\cup T\) has weight at least \(\frac{tn^2}{2}\). Subtracting the degree sums on \(T\) and \(S\) gives
+\[
+ \frac{tn^2}{2}
+ \le \sum_{y\in T}d^w(y)-\sum_{x\in S}d^w(x)+2w(S,B\setminus T)
+ \le D(|T|-|S|)+hn+2gn^2.
+\]
+Since \(h<\frac{tn}{8}\) and \(D\le2n\), we get \(|T|\ge|S|+\frac{tn}{8}\). The same conclusion holds with \(A,B\) interchanged.
+
+Put \(\beta=\frac{g}{2}\). From any starting vertex, take as the first set all its neighbors joined to it by an edge of weight at least \(\beta\). Its size is at least \(D-h-\beta n>\frac{n}{6}\). To obtain each subsequent set, apply the preceding rule \(S\mapsto T\) on the opposite side. A vertex in \(T\) has at least \(\beta n\) neighbors in \(S\) joined by edges of weight at least \(\beta\), because lighter pairs account for at most \(\beta n\) of its weight into \(S\), and each remaining edge has weight at most one. While \(S\) misses at least \(\frac{n}{40}\) vertices of its side, its size grows by at least \(\frac{tn}{8}\) in the next step. Once \(S\) misses fewer than \(\frac{n}{40}\), every vertex on the opposite side has weight at least \(D-h-\frac{n}{40}>gn\) into \(S\). The next and all subsequent sets therefore equal their respective sides. Each side has at most \(n\) vertices, so full coverage occurs within \(\lceil\frac{8}{t}\rceil+2\) steps. Inductively, at step \(\ell\ge1\) each vertex of the current set is the endpoint of at least \((\beta n)^{\ell-1}\) distinct walks using only edges of weight at least \(\beta\). Take \(\ell=L_{j+1}\), which is odd, and note that \(b_{j+1}=\beta^{\ell-1}\).
+
+Project the remaining parts to \(V(H)\) by forgetting signs. A part invariant under \(\sigma\) contains both copies of each of its projected vertices and gives an ordinary block. A pair of parts exchanged by \(\sigma\) gives one bipartite block. The positive and negative sides of either part project to disjoint sets, since otherwise that part and its image would intersect. Its block graph consists of all edges between these two sets. The deleted pairs project to \(U\). Given a starting copy, each projected walk of the specified length lifts uniquely by alternating signs, so the preceding count gives (3), also for coincident endpoints in an ordinary block. Multiplication of the internal weighted degrees by \(\mu\) gives (1). Each ordinary block and each side of a bipartite block has at least \(D-h>\frac{n}{j_*}\) vertices by the degree bound. These disjoint sets number at most \(j_*-1\). If \(D>\frac{n}{3}\), then \(h<\frac{n}{100}\) gives \(D-h>\frac{n}{4}\), so at most three sets occur.
+\end{proof}
+
+
+\subsection{Prescribed Palettes at Bounded Multiplicity}
+
+At a vertex \(v\), its \emph{palette} is the set of colors prescribed for its incident edges. For an ordinary graph put \(m=|V(H)|\). For a bipartite graph with specified sides \(A,B\), put \(m=\max\{|A|,|B|\}\). In this subsection, admissible pairs are all ordered vertex pairs in the ordinary case, including coincident endpoints, and all ordered pairs on opposite sides in the bipartite case.
+
+\begin{lemma}\label{app:fixed-palette}
+Fix a positive integer \(\mu\), a real number \(b>0\), and an odd integer \(L\ge3\). There are \(\eta>0\) and \(m_0\) with the following property. Let \(H\) be a loopless multigraph of multiplicity at most \(\mu\), and let \(P(v)\subseteq[q]\) be the palette at \(v\), where \(q\) is a positive integer. Suppose \(m\ge m_0\) and the following conditions hold.
+\begin{enumerate}
+\item The underlying simple graph of \(H\) has at least \(bm^{L-1}\) walks of length \(L\) from \(u\) to \(v\) for each admissible pair \((u,v)\).
+\item For each vertex \(v\), \(|P(v)|=d_H(v)\) and \(q-|P(v)|\le\eta m\).
+\item In the ordinary case, each color occurs in an even number of palettes and is absent from at most \(\eta m\) palettes. In the bipartite case, each color occurs equally often on the two sides and is absent from at most \(\eta m\) palettes on each side.
+\end{enumerate}
+Then \(H\) has a proper edge coloring in which exactly the colors of \(P(v)\) occur at each \(v\).
+\end{lemma}
+
+\begin{proof}
+If one bipartite side is empty, there are no edges and all palettes are empty, so assume both sides are nonempty in this case. We partition the edges into \(t=\mu+1\) simple spanning subgraphs, called layers, and the colors into disjoint sets \(C_1,\ldots,C_t\). We shall arrange that the degree of \(v\) in layer \(i\) equals \(|P_i(v)|\), where \(P_i(v)=P(v)\cap C_i\). This equality will let us apply the simple-graph palette theorem of Chen, Folz and Shan~\cite{CFS} separately to each layer.
+
+For each vertex pair independently, assign its edges by a uniformly random injection into the \(t\) layers. Assign each color independently and uniformly to one of the \(C_i\), independently of the edges. For a vertex \(v\), its initial degree \(d_i^0(v)\) in layer \(i\) is a sum of at most \(m\) independent indicators. The number \(|P_i(v)|\) is also a sum of independent indicators, and both sums have mean \(\frac{d_H(v)}{t}\). Taking \(\eta\le1\) gives \(q\le(\mu+1)m\). Hoeffding's inequality~\cite{Hoeffding} and a union bound over \(i,v\) show that, with probability tending to one as \(m\) grows,
+\begin{equation}\label{eq:quarter-layer-discrepancy}
+  \bigl|d_i^0(v)-|P_i(v)|\bigr|\le 2m^{\frac{2}{3}}\qquad(v\in V(H),\ i\in[t]).
+\end{equation}
+
+We next count the paths along which we can transfer edges between two layers. In each family of length-\(L\) walks with specified endpoints, at most \(O_L(m^{L-2})\) repeat a vertex other than the permitted coincidence of the endpoints. Indeed, fixing the two equal positions leaves at most \(L-2\) internal vertices free. Thus we have \(\Omega_{b,L}(m^{L-1})\) simple paths, or cycles with a specified start when the endpoints coincide. For later use we also need even paths between distinct ordinary endpoints, and between distinct vertices on the same bipartite side. Each vertex has at least \(bm\) neighbors in the underlying simple graph, since the number of walks to a fixed admissible endpoint with the first step fixed is at most \(m^{L-2}\). Choose a neighbor of the first endpoint distinct from the final endpoint. From it to the final endpoint there are \(\Omega_{b,L}(m^{L-1})\) length-\(L\) paths avoiding the first endpoint, since forbidding it internally removes at most \(O_L(m^{L-2})\) paths. Prepending the first edge gives \(\Omega_{b,L}(m^L)\) paths of length \(L+1\).
+
+For \(i<t\), we shall exchange edges between layers \(i\) and \(t\). On a path, require alternate pairs to carry an edge in \(i\) and none in \(t\), and an edge in \(t\) and none in \(i\). Either initial choice is allowed. On an odd cycle this alternation follows its edge sequence from the specified start, so its first and last edges have the same requirement. If a pair has multiplicity \(a\in[1,\mu]\), the probability of either specified requirement is
+\[
+ \frac{a(t-a)}{t(t-1)}\ge\frac1t .
+\]
+Every edge on a path or cycle uses a distinct pair, whose assignments are independent. Thus the probability of any one of our required patterns on \(k\in\{L,L+1\}\) edges is at least \(t^{-k}\). The probability that a whole length-\(L\) path or cycle occurs in a specified layer is likewise at least \(t^{-L}\).
+
+For fixed endpoints, length \(k\), and one of these requirements, consider the number of qualifying paths or cycles. Changing the assignment at an unordered vertex pair changes this count by at most \(O_k(m^{k-2})\) if the pair is incident with a fixed endpoint and by at most \(O_k(m^{k-3})\) otherwise. To see this, fix the position and orientation of that pair, then choose the remaining internal vertices. A pair joining two distinct fixed endpoints cannot occur on such a path of length \(k\ge3\). There are \(O(m)\) pairs of the first kind and \(O(m^2)\) of the second, so the sum of squared change bounds is \(O_k(m^{2k-3})\). The expectation is \(\Omega_{b,L,\mu}(m^{k-1})\). McDiarmid's bounded differences inequality~\cite{McDiarmid} therefore bounds the probability of a count below half its expectation by \(\exp(-\Omega_{b,L,\mu}(m))\). Taking a union bound over the \(O_{\mu,L}(m^2)\) choices gives an initial assignment satisfying \eqref{eq:quarter-layer-discrepancy} and a lower bound \(\gamma m^{k-1}\) in every required family, where \(\gamma>0\) depends only on \(b,L,\mu\).
+
+Treat layers \(i=1,\ldots,t-1\) in order, always using layer \(t\) for transfers. Until layer \(i\) is treated its degrees still equal \(d_i^0(v)\). Set \(a(v)=|P_i(v)|-d_i^0(v)\) and represent \(a(v)\) by \(|a(v)|\) units with its sign at \(v\). In the ordinary case \(\sum_v a(v)\) is even, since each color occurs an even number of times and the degree sum is even. The total number of units has the same parity, so we may pair them. For equal signs use an odd path, or an odd cycle when the two units are at the same vertex. For opposite signs use an even path between the necessarily distinct endpoints. In the bipartite case the sums of the \(a(v)\) on the two sides agree. Reverse the signs on one side, pair each positive unit with a negative unit, then restore the signs. Equal original signs now occur on opposite sides and use odd paths. Opposite original signs occur on the same side and use even paths.
+
+For a pair of units take a path or cycle with the alternating layer requirements above. At its initial endpoint, require the first edge in \(t\) alone if that endpoint needs an increase, and in \(i\) alone if it needs a decrease. Transfer each edge of the sequence to the other layer. Alternation preserves internal degrees. The parity of the length gives the required unit change at each endpoint, or a change of two at the start of a cycle. Each edge is absent from its destination layer before the transfer, so the layers remain simple. \textbf{Figure~\ref{fig:layer-repair}} shows the change when both endpoints need one additional edge in layer \(i\).
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.6cm,y=1cm,
+ pt/.style={circle,draw=black,fill=white,inner sep=1.8pt},
+ every node/.style={font=\small}]
+\foreach \i/\name/\delta in {0/u/{+1},1/x/{0},2/y/{0},3/v/{+1}}{
+ \coordinate (p\i) at (\i,0);
+ \node[below=3pt] at (p\i) {$\name$};
+ \node[below=16pt] at (p\i) {$\delta$};
+}
+\draw[line width=.85pt] (p0)--node[above] {$t\to i$}(p1);
+\draw[dashed,line width=.85pt] (p1)--node[above] {$i\to t$}(p2);
+\draw[line width=.85pt] (p2)--node[above] {$t\to i$}(p3);
+\foreach \i in {0,...,3}{\node[pt] at (p\i) {};}
+\end{tikzpicture}
+\caption{One degree correction on \(u,x,y,v\). Each arrow indicates the old and new layers of an edge. The numbers below the vertices give their changes of degree in layer \(i\).}
+\label{fig:layer-repair}
+\end{figure}
+
+We justify that a suitable sequence is available for every pair of units. By \eqref{eq:quarter-layer-discrepancy}, the total number of transferred edges throughout the construction is \(O_{\mu,L}(m^{\frac{5}{3}})\), and each vertex occurs as a requested endpoint at most \(2(t-1)m^{\frac{2}{3}}\) times, counting units. Never reuse an unordered pair already transferred. Also exclude from the internal positions all vertices already incident with at least \(m^{\frac{5}{6}}\) transferred edges. At most \(O_{\mu,L}(m^{\frac{5}{6}})\) vertices are excluded. The graph of previously transferred pairs has maximum degree at most \(m^{\frac{5}{6}}+2+2(t-1)m^{\frac{2}{3}}\), since a last use as an internal vertex adds only two, and subsequent endpoint uses are bounded as above. For fixed endpoints, at most \(O_k(m^{k-2})\) paths or cycles pass through a specified internal vertex. For an edge set of maximum degree \(d\), at most \(O_k(dm^{k-2})\) use one of its edges. Indeed, fix the edge position, leave one of its internal ends to be chosen last, and use at most \(d\) choices for that vertex. The exclusions therefore remove only \(o(m^{k-1})\) sequences. Every remaining sequence in the original family still meets its layer requirements. This proves that the transfers can be completed.
+
+At every vertex the degrees of the first \(t-1\) layers now equal the prescribed palette sizes. The same holds in layer \(t\) by conservation of the total degree. The transferred pairs destroy only \(o(m^{L-1})\) members of each original single-layer family, by the same maximum-degree bound. Each layer thus retains at least \((\frac{\gamma}{2})m^{L-1}\) walks of length \(L\) between admissible endpoints. Restricting to \(C_i\) preserves the incidence count of each color in it and does not increase the number of omissions at a vertex. Choose \(\eta\) no larger than the tolerance in the simple-graph palette theorem of Chen, Folz and Shan~\cite{CFS} for \(\frac{\gamma}{2},L\), and then choose \(m_0\) large enough for this theorem and the estimates above. An empty \(C_i\) gives an edgeless layer and needs no colors. For all other layers the theorem gives the prescribed coloring. Their color sets are disjoint, so these colorings combine.
+\end{proof}
+
+
+\subsection{Uniform Bounds for All Multiplicities}
+
+\begin{lemma}\label{app:uniform-palette}
+Fix \(0<\beta\le1\), \(b>0\), and an odd integer \(L\ge3\). There exist \(\eta>0\) and \(m_0\), independent of the positive integer \(\mu\), with the following property. Let \(H,P(v),q,m\) be as in \textbf{Lemma~\ref{app:fixed-palette}}, with \(m\ge m_0\) and maximum multiplicity at most \(\mu\). Suppose that
+\begin{enumerate}
+\item the simple graph \(Q\) on the pairs of multiplicity at least \(\beta\mu\) contains at least \(bm^{L-1}\) walks of length \(L\) between each admissible ordered pair.
+\item \(|P(v)|=d_H(v)\) and \(q-|P(v)|\le\eta\mu m\) at every vertex \(v\).
+\item each color has even incidence count in the ordinary case, or equal incidence counts on the two sides in the bipartite case. Each color is absent from at most \(\eta m\) palettes in the ordinary case and at most \(\eta m\) palettes on each side in the bipartite case.
+\end{enumerate}
+Then \(H\) has a proper edge coloring that uses exactly \(P(v)\) at every \(v\).
+\end{lemma}
+
+\begin{proof}
+A bipartite graph with an empty side has no edges, so its conclusion is immediate. Fix an integer \(M>\frac{4}{\beta}\), and let \(\eta_*\) be the tolerance in \textbf{Lemma~\ref{app:fixed-palette}} for \(2M+3,b,L\). Take \(\eta\le\frac{\eta_*}{4M}\). If \(\mu<M\), apply that lemma directly, since the support contains \(Q\) and the number of omissions at a vertex is at most \(\eta\mu m\le\eta_*m\).
+
+Suppose \(\mu\ge M\). Let \(r=2^s\) be the largest power of two with \(\frac{\mu}{r}\ge M\), so \(M\le\frac{\mu}{r}<2M\). We split the edges and colors into two classes at a time, for \(s\) successive levels. At each split both new graphs retain the original vertex set. We specify the rounding and corrections for a single split before checking that they can be repeated at every level.
+
+Suppose the current graph has colors \(C\) and restricted palettes \(P_*(v)=P(v)\cap C\) of the correct sizes for its degrees. To split \(C\), take a variable \(x_c\in[0,1]\) for each \(c\in C\). For every vertex, require the sums of \(x_c\) on \(P_*(v)\) and on \(C\setminus P_*(v)\) to equal half the sizes of those two sets. The vector with all coordinates \(\frac{1}{2}\) is feasible. At an extreme point at most \(2|V(H)|\le4m\) coordinates are fractional. On a larger set of fractional coordinates the equations would admit a nonzero null vector, yielding feasible perturbations in both directions. Round those coordinates independently to \(0\) or \(1\) with expectation \(x_c\). Hoeffding's inequality~\cite{Hoeffding} and a union bound over at most \(4m\) equations give a rounding with error at most \(m^{\frac{2}{3}}\) in each sum for all sufficiently large \(m\). Thus in either color class the palette size and the number of omissions at each vertex differ from half the respective original count by at most \(m^{\frac{2}{3}}\).
+
+For each pair of current multiplicity \(a\), assign \(\lfloor \frac{a}{2}\rfloor\) edges to each of the two new graphs. If \(a\) is odd, assign its last edge to one uniformly random graph, independently for different pairs. Each vertex has at most \(m\) neighbors, so the same estimate gives a simultaneous degree error at most \(m^{\frac{2}{3}}\) from half the old degree. In the first new graph the discrepancy from its target palette size is therefore at most \(2m^{\frac{2}{3}}\) at each vertex. Pair its signed units as in \textbf{Lemma~\ref{app:fixed-palette}}. The proof of that lemma, applied to the walks in \(Q\) before any edges are assigned to classes, supplies \(\Omega_{b,L}(m^{k-1})\) candidate paths or cycles for each pair, with \(k=L\) or \(L+1\). On successive pairs of the chosen sequence transfer one edge alternately in the two directions, starting in the direction required by the first endpoint. The transfers preserve degrees at internal vertices and correct the paired units at the endpoints.
+
+Within this split, use each unordered pair at most once and exclude vertices incident with at least \(m^{\frac{5}{6}}\) already used pairs from internal positions. There are \(O_L(m^{\frac{5}{3}})\) transfers in total and at most \(2m^{\frac{2}{3}}\) requested endpoint incidences at any vertex. As in \textbf{Lemma~\ref{app:fixed-palette}}, the number of excluded vertices and the maximum degree of the graph of used pairs are each \(O_L(m^{\frac{5}{6}})\). Thus \(o(m^{k-1})\) candidates are lost at each correction. This count is uniform in the current multiplicity. Provided both new graphs initially contain each pair of \(Q\), an unused candidate permits every required transfer. On completion the second new graph also has the correct degrees because the degree sums at each vertex have been preserved across the split.
+
+To verify the availability condition, fix a pair of original multiplicity \(a_0\). Along any sequence of \(j\) completed splits its current multiplicity \(a_j\) satisfies
+\[
+ \left|a_j-\frac{a_0}{2^j}\right|\le3.
+\]
+This holds at \(j=0\). At each split, rounding introduces an error at most \(\frac{1}{2}\) from half the current multiplicity and at most one further edge on this pair is transferred. Thus the next error is at most \(\frac{3}{2}+\frac{3}{2}=3\). In particular, if the pair belongs to \(Q\), then before the transfers in split \(j+1\le s\) each new graph has at least
+\[
+ \frac{a_0}{2^{j+1}}-2\ \ge\ \frac{\beta\mu}{2^{j+1}}-2
+ \ \ge\ \beta M-2>2
+\]
+edges on that pair. Both directions of transfer are therefore possible on an unused pair, and the pair remains present after correction. This proves the induction. Every split admits a choice satisfying all its requirements for the same lower bound on \(m\). Choosing a successful split for each graph in turn requires no probability estimate depending on \(s\).
+
+Each of the final \(r\) graphs has multiplicity at most \(2M+3\) and support containing \(Q\). If a vertex omits \(o_j(v)\) colors from a class at level \(j\), the rounding gives \(o_{j+1}(v)\le \frac{o_j(v)}{2}+m^{\frac{2}{3}}\) in either subclass. Iteration yields
+\[
+ o_s(v)\le\frac{o_0(v)}r+2m^{\frac{2}{3}}\le2M\eta m+2m^{\frac{2}{3}}\le\eta_*m
+\]
+for all sufficiently large \(m\). Every color belongs to a single final class and has precisely its original incidences there, so the other palette conditions of \textbf{Lemma~\ref{app:fixed-palette}} hold as well. Apply that lemma to each graph and combine the colorings on their disjoint color classes. The required lower bound on \(m\) depends only on \(\beta,b,L\).
+\end{proof}
+
+\section{Coloring the Boundary of a Block Partition}
+\label{sec:boundary-colouring}
+
+The coloring arguments for the blocks in \textbf{Section~\ref{sec:regular}} require a coloring of the edges outside the blocks with a prescribed parity for each color on each block. We first prove this for a partition of the entire graph. We then treat the case in which a set of vertices is reserved for the final coloring step. We use the planar circuit decomposition theorem of Fleischner and Frank~\cite{FF} together with the five-vertex decomposition and balancing lemmas of Chen, Folz and Shan~\cite{CFS}. We give the multiplicity estimates in both settings.
+
+Throughout this section let \(q\) be the number of available colors, let \(\mu\) be a positive integer bounding the multiplicity, and set \(D=\frac{q}{\mu}\). Use the constants
+\[
+ \lambda=\frac{1}{100},\qquad M=5\cdot10^5,\qquad
+ \rho=\frac{(\frac{\lambda}{10})^M}{6},\qquad
+ a=\frac{\rho\lambda}{10^8},\qquad \alpha=\frac{a}{6},\qquad
+ C=\frac{10^9(M+1)^2}{a\rho}.
+\]
+We assume \(D\ge C\). For \(X\subseteq V(F)\), write \(h_F(X)=q|X|-2e_F(X)\). We say that \(F\) satisfies the odd-set inequalities if \(h_F(X)\ge q\) whenever \(|X|\) is odd. For an edge set \(B\), let \(d_B(v)\) denote the number of its edges incident with \(v\), counted with multiplicity.
+
+\begin{lemma}\label{lem:boundary-basic}
+Let \(F\) be a loopless multigraph of order \(n\leq 5D\), maximum
+degree at most \(q\) and maximum multiplicity at most \(\mu\).
+Suppose \(F\) satisfies the odd-set inequalities. Let
+\[
+ V(F)=U\sqcup V_1\sqcup\cdots\sqcup V_k,\qquad 1\leq k\leq4,
+\]
+where \(|U|\leq\alpha D\) and
+\(d_{F[V_i]}(v)\geq(1-\alpha)q\) for every \(v\in V_i\).
+If \(k=4\), assume \(q-d_F(u)\leq1\) for \(u\in U\).
+Suppose \(F-e\) is \(q\)-edge-colorable for some edge copy \(e\).
+Attach \(q-d_F(v)\) private leaves to every original vertex \(v\), and
+delete all edges internal to each \(V_i\). The resulting boundary graph
+\(J\) has a proper \(q\)-edge-coloring in which every color covers a
+number of vertices in \(V_i\) congruent to \(|V_i|\) modulo two.
+Every color also covers all of \(U\).
+\end{lemma}
+
+\begin{proof}
+Let \(W\) be the set of added leaves. Use one label for each nonempty \(V_i\) and another for \(W\) if \(W\ne\varnothing\). For each label, prescribe the parity of the number of its vertices covered by a color. The targets are \(p_i\equiv|V_i|\pmod 2\) and \(p_W\equiv n\pmod2\). Indeed, in block \(V_i\) the sum of the boundary degrees is \(q|V_i|-2e_F(V_i)\), and \(|W|=qn-2e(F)\). Thus the degree sum of each label is congruent to \(q\) times its target. Also \(|U|+\sum_i p_i\) is even, where the sum includes every label. If \(W\) is empty, \(F\) is \(q\)-regular, and an odd order would violate the odd-set inequality on \(V(F)\).
+
+For \(T\subseteq U\) and a set \(I\) of labels, let \(B\) be the cut
+of \(J\) with shore \(T\) together with the vertices of the labels
+in \(I\). Put \(p(T,I)=|T|+\sum_{i\in I}p_i\pmod2\).
+We may complement the shore to exclude the leaf label, without
+changing \(p(T,I)\). If \(X\) is the resulting set of original
+vertices, then \(|B|=h_F(X)\). In particular,
+\begin{equation}
+\begin{split}
+ p(T,I)=1&\ \Longrightarrow\ |B|\geq q,\\
+ p(T,I)=0&\ \Longrightarrow\ |B|\geq2d_B(v)
+       \qquad(v\in V(J)).
+\end{split}\label{eq:boundary-cut}
+\end{equation}
+For the second implication, write \(F^+\) for \(F\) together with the added leaves. The cut of \(X\) in \(F^+\) has the same edges as \(B\). If \(v\) is an original vertex, the cut of \(X\mathbin{\triangle}\{v\}\) in \(F^+\) has size \(|B|+q-2d_B(v)\). This set of original vertices is odd, so its cut has size at least \(q\). If \(v\) is a leaf, \(d_B(v)\le1\), and \(|B|=h_F(X)\) is even. These observations give the even case in \eqref{eq:boundary-cut}. We shall also use
+\begin{equation}\label{eq:boundary-size}
+ \mu |U|\le aq,\qquad d_J(v)\le aq\quad(v\notin U),\qquad
+ e(J)\le |U|q+n\alpha q\le\frac{aq^2}{\mu}.
+\end{equation}
+The degree estimate holds on \(V_i\) because at least \((1-\alpha)q\) incident edges were removed there. Each edge of \(J\) either meets \(U\) or is incident with an original block vertex. This gives the bound on \(e(J)\).
+
+For \(u\in U\), call the edges from \(u\) to a single label a \emph{large connection} if there are at least \(8aq\) such edges. Give each of these edges a separate degree-one endpoint in that same label in place of its original endpoint, retaining degree-one endpoints where possible. The edges in every cut in \eqref{eq:boundary-cut} are unchanged. Separating incidences at a vertex can only decrease the number of edges of a cut incident with any one new endpoint. Other than these connections, \(u\) is incident with at most \(41aq\) edges: at most \(\mu|U|\le aq\) go to \(U\), and each of at most five labels contributes fewer than \(8aq\).
+
+Take a \(q\)-edge-coloring of \(F-e\) and give the added leaf edges distinct missing colors at their original vertices. In \(F^+-e\) each original vertex sees all colors except that the endpoints \(x,y\) of \(e\) each miss one color, say \(a_x,a_y\). Restrict the coloring to the boundary and transfer the colors to the separated endpoints. Removing internal edges changes the incidence count of a color at a label by an even number. Thus only \(a_x,a_y\) can have the wrong parity. If \(e\) was removed with the internal edges, this colors the entire boundary. Otherwise choose a color \(c\) absent at each endpoint of \(e\) outside \(U\) in the modified boundary, and appearing on a large connection at each endpoint in \(U\). An endpoint outside \(U\) excludes at most \(aq\) colors. An endpoint in \(U\) excludes at most \(41aq+1\), including its missing color. Their sum is less than \(q\). At each endpoint in \(U\), recolor its edge of color \(c\) with its missing color, which is permitted at the separate degree-one endpoint. Now color \(e\) with \(c\). Mark the colors among \(a_x,a_y,c\) that were used in this argument. Every unmarked color has the target parity at every label, and every color now covers \(U\).
+
+\paragraph{Changing the parities at two labels.}
+Let \(k_0\le5\) be the number of labels, let \(V_i\) now denote the set at label \(i\), and set \(a_i(u)=\frac{e_J(\{u\},V_i)}{q}\) for \(u\in U\). Define a graph on the labels by joining distinct \(i,j\) when
+\begin{equation}\label{eq:bd-switch}
+ \sum_{u\in U}\max\{a_i(u)a_j(u)-100a,0\}>4k_0^2 .
+\end{equation}
+We verify that for any such \(i,j\) and any two colors \(c_1,c_2\), a recoloring can reverse their four parities at \(i,j\) while preserving all other color--label parities. We use the alternating-path argument of Chen, Folz and Shan~\cite{CFS}.
+
+Consider a vertex \(u\) with \(a_i(u)a_j(u)>100a\). Both its connections to \(i,j\) are large. Choose distinct helper colors \(c_3,c_4\), different from \(c_1,c_2\), on those respective connections. For \(t=1,2\), let \(z_t\) be the neighbor of \(u\) in color \(c_t\). If \(z_t\notin U\), require \(c_{t+2}\) to be absent at \(z_t\). If \(z_t\in U\), require \(c_{t+2}\) to occur on a large connection there. Each test excludes at most \(41aq\) choices of the corresponding helper color. The number of successful ordered helper pairs is therefore at least \(q^2(a_i(u)a_j(u)-82a)-4q\). Since \(q\ge C\), the fraction of all \((q-2)(q-3)\) ordered helper pairs successful at \(u\) is at least \(a_i(u)a_j(u)-100a\).
+
+By \eqref{eq:bd-switch}, one fixed pair succeeds at more than \(3k_0^2\) vertices. At each such vertex, the alternating path in colors \(c_t,c_{t+2}\) starts at the private endpoint at \(i\) or \(j\), passes through \(u\), and ends at \(z_t\) or at the private endpoint of the helper-colored edge at \(z_t\). Thus its other end has a label, and the path contains at most one exceptional vertex besides \(u\). Four successful vertices have the same ordered pair of labels at the other ends of their two paths. Choose one of the four vertices. Its two paths contain at most two other exceptional vertices, so one of the remaining three lies on neither path. For each of the two color pairs, the paths through the chosen vertices are distinct components, with the same endpoint labels. Interchange the colors on both components for each pair. The changes at each label cancel modulo two. At the first chosen vertex, \(c_1,c_2\) now form a two-edge component with degree-one ends in \(i,j\). Interchanging these two colors on that component gives the four claimed parity changes.
+
+\paragraph{Merging labels and choosing colors.}
+Merge the labels in each connected component of the switching
+graph and temporarily remove the edges between original labels
+that have merged. The cut inequalities, degree parities and marked
+color count still apply. Assign each exceptional vertex to the
+merged block of its strongest original label connection. The
+proportion of this strongest connection is at least
+\(\frac{1-a}{k_0}\). For a vertex let \(t(u)\) be its strongest connection
+proportion to an original label outside its assigned merged block,
+with value zero if none exists. For the vertices with
+\(t(u)\ge 2000a\), group by the two labels attaining the strongest
+original and outside connections. The missing switch between
+these labels and
+\[
+ a_i(u)t(u)-100a\ \geq\ \frac{t(u)}{4k_0}
+\]
+give \(\sum t(u)\leq20000\) over these vertices. Their aggregate
+outside degree is at most \(120000q\). Each remaining exceptional
+vertex has outside degree at most \(10001aq\); both estimates include
+the edges to \(U\).
+
+For each unmarked color, record the pair \((u,j)\) whenever \(u\) is in the first group and its edge of this color crosses to a vertex whose assigned label is \(j\). A color has at most one entry for each vertex \(u\). Discard records with more than \(M\) entries. The bound on the sum of the crossing degrees shows that at most \(\frac{120000q}{M}\) records are discarded. If there were four original blocks and \(W\ne\varnothing\), also discard the colors on edges from \(U\) to \(W\). There are at most \(|U|\le aq\) such colors because each \(u\) has at most one added leaf. When five distinct labels remain, the connection to \(W\) at each \(u\) has proportion at most \(\frac{1}{q}<100a\), so \(W\) is isolated in \eqref{eq:bd-switch} and is never the largest connection. It cannot occur in a remaining record. Including at most three marked colors, we have discarded fewer than \(\frac{q}{2}\) colors.
+
+For a set \(A\) of entries contained in at least one remaining record, let \(s(A)\) count the remaining records containing every entry of \(A\). Maximize \(s(A)(\frac{8}{\lambda})^{|A|}\). Comparing with \(A=\varnothing\) gives \(s(A)\ge(\frac{q}{2})(\frac{\lambda}{8})^M\). For an additional entry \(b\), maximality gives \(s(A\cup\{b\})\le\frac{\lambda s(A)}{8}\), with the count zero if no record contains this set. At a vertex in the first group absent from \(A\), at most \(\frac{5\lambda s(A)}{8}\) of these colors cross. There are at most five possible entries there.
+
+Let \(U_A\) be the vertices in \(A\), so \(|U_A|=|A|\le M\). Discard colors using an edge with both ends in \(U_A\), losing at most \(\mu\binom M2\). The definition of \(C\) and \(\frac{q}{\mu}\ge C\) give the following bounds on the number \(s_0\) left:
+\[
+ s_0\ge\frac58s(A),\qquad s_0\ge \frac{q}{2}(\frac{\lambda}{10})^M .
+\]
+Reassign each vertex of \(U_A\) to its recorded label. In each retained color its neighbor has kept its label, so its incident edge is now internal. For any other vertex, at most \(\mu M\) incident edges have changed their crossing status. The maximum number of crossing edges incident with one vertex before contraction in the retained colors is at most \(\lambda s_0+\mu M\), since \(10001aq\le\lambda s_0\). Set aside every edge internal to its assigned label. Add to each merged label's target the number of vertices of \(U\) now assigned to it, modulo two. Every color covers each exceptional vertex, and removing an internal edge removes two incidences in the same label. Every unmarked crossing color class therefore has the adjusted targets. The cut inequalities still hold because a union of assigned labels corresponds to a union of original labels together with a subset of \(U\).
+
+\paragraph{Decomposing the graph on the labels.}
+Contract each assigned label to a vertex, retaining all crossing edges with their multiplicities. The incidences from one vertex before contraction form a \emph{forbidden part} at its label. A circuit is a connected \(2\)-regular subgraph, possibly two parallel edges. Call it \emph{compatible} if its two incidences at each label belong to different forbidden parts. Its edges then form a matching before contraction. We use the circuit decomposition results of Chen, Folz and Shan~\cite{CFS}.
+
+In the quotient of each of the \(s_0\) retained colors, partition the edges into circuits and paths pairing the labels with odd target. This is possible by removing circuits and then pairing incidences in the remaining forest, leaving one unpaired incidence at each odd label. There are at most four odd labels, hence at most three pairings. Fix a most frequent pairing and the family of \(s\ge \frac{s_0}{3}\ge\rho q\) colors that realize it. Their crossing subgraph has maximum degree at most \(3\lambda s+\mu M\) before contraction.
+
+Introduce one auxiliary vertex at each odd label. For each pair of odd labels in the chosen pairing, join their two auxiliary vertices by \(q\) parallel edges, one in each color. These \(q\) edges form one auxiliary type. There are at most two types. In each of the \(s\) recorded classes, close the path of each pair by its auxiliary edge. This gives one compatible circuit containing just this type for each type in the class. Every other unmarked augmented class is also a matching before contraction and has even quotient degrees, so any circuit decomposition of its quotient is compatible.
+
+The entire augmented quotient has even degrees: a label with target \(p\) had crossing degree congruent to \(qp\) and has received \(qp\) auxiliary incidences. For any cut and any forbidden part at a label the cut contains at most half its edges from that part. Indeed, if no auxiliary type crosses, the even case of \eqref{eq:boundary-cut} applies. If exactly one type crosses, the target on either shore is odd. The original cut and the auxiliary type each supply at least \(q\) edges. If two types cross, the auxiliary edges supply \(2q\) edges. A forbidden part has at most \(q\) incidences in either case.
+
+Consider now the union of the augmented marked classes. It has even degrees because its complement is the union of the unmarked Eulerian classes. A failed cut inequality has slack \(|B|-2|B\cap P|=-2\), where \(P\) is the tested forbidden part. Indeed, \(|B|\) is even, each part has at most three incidences in this union, and a violating cut can only have size two or four. Such a cut has at most eight incident endpoints before contraction. There are at most fifteen cuts up to complementation. Each unmarked augmented class has nonnegative even slack, since it is a union of compatible circuits. For each violation some unmarked class has positive slack, by the whole-graph inequality. Add one such full class per violation, using at most \(120\) additional classes. Their union with the marked classes is now Eulerian and satisfies all cut inequalities.
+
+On at most five labels, the decomposition theorem of Chen, Folz and Shan~\cite{CFS} partitions this union into compatible circuits and possibly one exceptional system. Such a system has underlying graph \(K_5\). Its edges form two Hamilton cycles, its forbidden parts refine the two pairs of cycle incidences at each label, and at every label at least one forbidden part contains two incidences. In the present lemma five labels imply that \(W\) remained separate and that no exceptional vertex was assigned to it. Every nonauxiliary endpoint in \(W\) has degree one. Any auxiliary forbidden part there consists of edges joining the same pair of labels, of which the exceptional \(K_5\) could use only one. Thus the required two-incidence part at \(W\) cannot occur. This leaves a decomposition into compatible circuits.
+
+\paragraph{Recoloring the cross edges.}
+Use the marked colors, the at most 120 repair colors and the
+retained \(s\) colors. Denote their total by \(s_*\); the actual
+cross-edge graph in these colors has maximum degree \(d_*\)
+with
+\[
+ d_*\leq 3\lambda s+\mu M+123.
+\]
+Take the union of the repaired circuit decomposition and the decompositions of the retained colors outside that repair. If there is one auxiliary type, assign distinct colors to its
+circuits. If there are two types, first assign distinct colors
+to circuits using both types. On removal of their auxiliary
+edges, each circuit with a single type is a matching on at most
+eight actual vertices. Each selected color contributes one edge of each type, and a compatible circuit uses at most one edge of each type because all its copies use the same auxiliary vertices. Thus the two families containing a single type have equal size \(t\). At most 123 of the original recorded circuits for either type were disturbed in the repair, so \(t\ge s-123\). Any matching from one family
+conflicts with at most \(8d_*\) of the other, so \(16d_*<t\)
+allows pairing by Hall's theorem. Assign one color to each
+pair. Every selected color now uses one auxiliary edge of each
+type. If there is no auxiliary type, start with empty selected
+color classes. Insert the remaining circuits one at a time.
+Each gives a matching on at most ten actual vertices, so at most
+\(10d_*<s_*\) colors are excluded. Deleting auxiliary edges leaves
+the required label parities. Colors outside the selection are
+preserved.
+
+\paragraph{Restoring the boundary.}
+Restore edges omitted upon assignment to the labels. Apart from
+privatized edges of large connections, at an affected endpoint
+there are at most \(41aq\) restoration edges. Greedy coloring
+in the selected colors works since \(2d_*+82aq<s_*\). The
+remaining privatized edges at each exceptional vertex can use
+exactly its missing colors. Unassign the exceptional vertices.
+Restore edges deleted between merged original labels greedily,
+since their endpoints have boundary degree at most \(aq\).
+Work along spanning trees of the switching graph from the leaves
+to the root to fix the individual original label parities. For
+each label the number of incorrect colors is even, by the
+degree parity identity, so the two-color operations apply.
+Use the balancing lemma of Chen, Folz and Shan~\cite{CFS} to balance the color-class sizes to
+differ by at most \(k_0\), with their label parities preserved
+and \(U\) saturated in every color. That lemma switches
+components of two colors; a two-edge circuit in a multigraph
+has the same covered vertices in each color and does not
+affect the information it records.
+
+Finally restore the original endpoints of each large connection
+separately. A connection with \(L\geq8aq\) edge copies has \(L\)
+slots and \(L\) colors currently assigned at its exceptional
+end. Remove its private edges and join a color to a slot if
+that color is available at the slot's original other endpoint. A slot
+excludes at most \(aq\) colors. After balancing, each color
+appears at at most \(2(\frac{e(J)}{q}+k_0)\) endpoints, and each endpoint
+accounts for at most \(\mu\) slots. Thus a color excludes at
+most \(2\mu(\frac{e(J)}{q}+k_0)\leq2aq+2\mu k_0<\frac{L}{2}\) slots.
+Both sides have minimum degree greater than \(\frac{L}{2}\), so Hall's
+theorem gives a bijection between the colors and the slots. Assigning each color to its matched edge preserves the label and size
+of every color class, allowing the remaining connections to
+be restored in sequence.
+\end{proof}
+
+\begin{lemma}
+\label{lem:boundary-ambient}
+Let \(R\) be an even-order \(q\)-regular loopless multigraph
+of multiplicity at most \(\mu\) with \(N\leq5D+\frac{19}{4}\) vertices.
+Fix \(S\subseteq V(R)\) with \(|S|\geq \frac{D}{2}\), and write
+\(O=V(R)\setminus S\). Let \(F\) be a spanning subgraph
+of \(R-E(R[S])\), satisfying the odd-set inequalities, and suppose that \(F-e\) is
+\(q\)-edge-colorable for some edge \(e\).
+Suppose \(d_F(v)\leq\alpha q\) for \(v\in S\). Partition \(O\) as
+\(U,V_1,\ldots,V_k\), where empty parts are omitted, \(0\leq k\leq4\),
+\(|U|\leq\alpha D\), and every vertex of \(V_i\) has degree
+at least \((1-\alpha)q\) in \(F[V_i]\).
+Attach \(q-d_F(v)\) private leaves at each \(v\in O\).
+After deleting the internal edges of the \(V_i\), the
+resulting boundary graph has a proper \(q\)-edge-coloring
+in which the number of vertices of each \(V_i\) covered by each color is congruent to \(|V_i|\) modulo two.
+\end{lemma}
+
+\begin{proof}
+Put \(S\) and all added leaves together into the additional
+label \(W\). Its target is \(|O|\bmod2\): a matching covers an even number of vertices in total, all vertices of \(U\) must be covered, and the targets on the other labels sum to \(\sum_i|V_i|\bmod 2\). We have \(|O|\leq5D\),
+each vertex of \(W\) has boundary degree at most \(aq\), and
+\eqref{eq:boundary-size} holds with \(|O|\) in place of \(n\).
+For a label cut take the shore avoiding \(W\), with original
+vertex set \(X\subseteq O\). The cut has size \(h_F(X)\).
+The odd inequality and the even-endpoint inequalities for
+vertices of \(O\) and leaves follow as before. For \(v\in S\)
+and even \(X\), the odd-set inequality on \(X\cup\{v\}\) gives
+\[
+ h_F(X)+q-2e_F(X,\{v\})\geq q .
+\]
+Thus \eqref{eq:boundary-cut} holds on all these cuts. To construct the initial coloring, attach the leaves only at vertices of \(O\). For a coloring of \(F-e\), each vertex of \(O\) now sees every color except possibly one at an endpoint of \(e\). Vertices of \(S\) need not see every color. On every \(V_i\), removing internal edges changes the number covered by a given color by an even integer. Thus at most two colors can have an incorrect parity there. For each color that covers \(U\) and has the correct parities on the \(V_i\), the target on \(W\) follows from the parity of the total number of vertices in a matching. If \(e\) is a boundary edge, choose its color and recolor at its exceptional ends as in \textbf{Lemma~\ref{lem:boundary-basic}}. Its ends in \(S\) have boundary degree at most \(aq\). At most three colors can now violate a target. Each label cut still satisfies \eqref{eq:boundary-cut} after large connections receive private ends. There is no bound of one on the number of added leaves at a vertex of \(U\) here, so retain the entries for edges from \(U\) to \(W\) when choosing records.
+
+The preceding proof applies except that its repaired union
+can now have the five-label exception. If there is an auxiliary
+type, use the retained circuits closed by that type. At least
+\(s-123\) remain intact. The exception uses at most twenty
+nonauxiliary endpoints, so at most \(20(3\lambda s+\mu M)\)
+candidate circuits meet one of them. Hence one intact circuit
+avoids these endpoints. A circuit of length two or three
+can be absorbed by the circuit absorption lemma of Chen, Folz and Shan~\cite{CFS}. For a longer
+circuit, its path after deleting the auxiliary edge has
+an internal label, with both endpoint classes disjoint from
+the exception; the same lemma applies.
+
+If there is no auxiliary type, five labels imply that no
+original labels merged. Let \(X_i\) be the real vertices
+assigned to \(V_i\), for \(i\leq4\), and let \(X_5\) consist
+of \(S\) and the exceptional vertices assigned to \(W\).
+All five sets have even size: this holds for the first four
+by the target parities, and for the fifth since \(N\) is
+even. Each of the first four sets contains a block of order at least \((1-\alpha)D\), by its internal degree and the multiplicity bound. The fifth contains \(S\). Thus a smallest set \(X_i\), of size \(b\), satisfies \(\frac{D}{2}\le b\le \frac{N}{5}\le D+\frac{19}{20}\).
+Let \(B\) be the cut at this label, including all crossing edges, and let \(Y\) be the set of actual endpoints on its shore used by the exceptional system. Four incidences of the system lie in at most three such endpoints. Write \(d_B(Y)=\sum_{v\in Y}d_B(v)\).
+
+If \(i\leq4\), map private endpoints back to their original
+vertices. Let \(y\leq3\) be the resulting number of vertices
+at those endpoints. Expanding the counted endpoints can only
+decrease the cut slack. In the graph with all original
+vertices of this shore brought to degree \(q\), bound the
+internal edges of the other \(b-y\) vertices by the
+multiplicity cap to obtain
+\begin{equation}
+\begin{split}
+ |B|-2d_B(Y)
+ &\geq q(b-2y)-\mu(b-y)(b-y-1)\\
+ &=\mu\bigl((D-b)(b-2y)+b-y(y+1)\bigr)
+ \ \geq\ \mu\bigl(\frac{b}{20}-12\bigr)>0 .
+\end{split}\label{eq:ambient-slack}
+\end{equation}
+Indeed, when every vertex in the shore has degree \(q\), for a selected set
+\(Y'\) of \(y\) vertices, the exact difference is \(q(b-2y)-2e(X_i\setminus Y')+2e(Y')\).
+If \(i=5\), put \(X=V(R)\setminus X_5\). Then
+\[
+ |B|=q|X|-2e_F(X)=|\partial_R X_5|+
+       2(e_R(X)-e_F(X))\geq|\partial_R X_5|.
+\]
+Let \(Y_0\) consist of original vertices among the at most three represented endpoints in the fifth label. An edge of \(B\) incident with such a vertex also crosses \(\partial_R X_5\). Each degree-one endpoint contributes at most one crossing edge. Consequently the slack for the represented endpoints is at least \(|\partial_R X_5|-2d_{\partial_R X_5}(Y_0)-6\). Applying \eqref{eq:ambient-slack} inside \(R\) gives a lower bound \(\mu(\frac{b}{20}-12)-6>0\), since \(b\ge \frac{D}{2}\) and \(D\ge C\).
+
+The exceptional system contributes \(4-2\cdot4=-4\) to the slack at the chosen label. A circuit missing the label contributes zero. A circuit visiting it contributes \(2-2j\), where \(j\) is the number of its two incidences at endpoints represented in \(Y\). The positive total slack therefore forces a circuit whose two incidences are both outside \(Y\).
+Absorb this circuit and the exception using
+the circuit absorption lemma of Chen, Folz and Shan~\cite{CFS}. If it belonged to an unselected
+color, include that whole color. This changes the error
+term 123 in the subsequent recoloring estimates to at
+most 124, leaving the Hall and greedy inequalities valid.
+Restore the endpoints and the original labels as in
+\textbf{Lemma~\ref{lem:boundary-basic}}.
+\end{proof}
+
+An analogous reduction applies without the odd-set inequalities. By the Vizing--Gupta bound~\cite{Stiebitz}, a multigraph \(G\) of maximum degree \(q\) and multiplicity at most \(\mu\) admits a \((q+\mu)\)-edge-coloring. Delete \(\mu\) color classes and restore their edges one at a time. If \(G\) has no \(q\)-edge-coloring, the first subgraph \(F\) with this property has an edge \(e\) for which \(F-e\) is \(q\)-edge-colorable, and \(d_G(v)-\mu\le d_F(v)\le d_G(v)\) for every \(v\). If \(G\) satisfies the odd-set inequalities, the Goldberg--Seymour theorem~\cite{GS} gives a \((q+1)\)-edge-coloring, so the same argument deletes only one class. In this case \(F\) still satisfies the odd-set inequalities since \(e_F(X)\le e_G(X)\) for every \(X\).
+
+\section{Coloring the Regular Completion}\label{sec:regular}
+We now prove \textbf{Theorem~\ref{thm:regular}} and then restrict the coloring to the original multigraph to prove \textbf{Theorem~\ref{thm:main}}. We use the color-balancing lemma of Chen, Folz and Shan \cite{CFS}. Its hypotheses distinguish a part with two specified sides from a part without a prescribed bipartition. In a part with sides \(A,B\), write \(s(c)\) for the number of vertices in \(A\) covered by a color \(c\) minus the number in \(B\). Suppose all colors cover a fixed vertex set \(U\), and their coverage counts on every part of \(V\setminus U\) have the same parity. If the \(s(c)\) for a two-sided part have a common parity and their mean is an integer of that parity, the lemma makes each \(s(c)\) equal to the mean. It does this simultaneously for all such parts, preserving coverage of \(U\) and the prescribed parities. With \(k_{\mathrm{s}}\) two-sided and \(k_{\mathrm{u}}\) other parts, the resulting color-class sizes differ by at most \(2k_{\mathrm{s}}+k_{\mathrm{u}}\). The proof by exchanges on two-color paths also applies to multigraphs: a component consisting of two parallel edges of different colors is an even alternating cycle and has no path endpoints.
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{thm:regular}}]
+Fix \(D=\frac{q}{\mu}\). We give the choices of absolute tolerances at the end of the proof. Apply \textbf{Lemma~\ref{app:weighted-blocks}} to \(R\) with \(K=5.5\). The total deficiency is zero, \(N\ge D+1\) by the multiplicity bound, and \(N\le5D+\frac{19}{4}\le5.5D\) for \(D\) large. Reserve one of the resulting blocks \(S\). Let \(H_0\) be its block graph and \(h_0,b_0,L_0\) the partition parameters. Put \(O=V(R)\setminus S\), \(m=|O|\), and \(T=R-E(R[S])\). The vertices of \(O\) retain degree \(q\) in \(T\). Every vertex in \(S\) has at least \(q-\mu h_0\) incident edges in \(H_0\) and hence at most \(\mu h_0\) in \(T\). We first show that \(T\) admits a proper \(q\)-edge-coloring.
+
+Suppose otherwise. Since \(T\subseteq R\), \eqref{eq:regular-cut} gives \eqref{eq:odd-condition} for \(T\). The Goldberg--Seymour theorem then gives a \((q+1)\)-edge-coloring of \(T\) \cite{GS}. Delete one color class and add back its edges one at a time. At the first step when a proper \(q\)-edge-coloring ceases to exist, write \(F\) for the spanning subgraph obtained and \(e\) for the edge just added. Then \(F-e\) is \(q\)-edge-colorable, \(F\) satisfies \eqref{eq:odd-condition}, and \(q-1\le d_F(v)\le q\) for \(v\in O\), since the deleted edges formed a matching. The graph \(T\) is empty if \(m=0\), so \(m>0\).
+
+If \(m<\frac{D}{2}\), each vertex of \(O\) has at most \(\mu(m-1)\) incident edges in \(R[O]\). Counting the cut from both sides gives
+\[
+ m(q-\mu(m-1))\le |\partial_R S|\le |S|\mu h_0.
+\]
+Here \(q-\mu(m-1)>\frac{q}{2}\) and \(N\le6D\), so \(m\le12h_0\). In \textbf{Lemma~\ref{lem:boundary-ambient}} take \(U=O\) and \(k=0\). The estimates below ensure \(m\le\alpha D\), \(|S|\ge D-h_0\ge\frac{D}{2}\), and \(d_F(v)\le\alpha q\) on \(S\). No block-internal edges are removed, so the resulting coloring restricts to a \(q\)-edge-coloring of \(F\), a contradiction.
+
+Suppose now that \(m\ge\frac{D}{2}\). As \(|S|\ge D-h_0\), we have \(m\le4D+\frac{19}{4}+h_0\le4.1D\). Also
+\[
+ \sum_{v\in O}\bigl(q-d_{F[O]}(v)\bigr)
+  =\sum_{v\in O}\bigl(q-d_F(v)\bigr)+e_F(O,S)
+  \le m+\mu|S|h_0 .
+\]
+Apply \textbf{Lemma~\ref{app:weighted-blocks}} to \(F[O]\) with \(K=4.1\), obtaining an exceptional set \(U\) and block graphs \(H_i\) on \(V_i\). Write \(h_1,b_1,L_1\) for the parameters. There are at most four block sides, counting an ordinary block once. Each ordinary block and each bipartite side has at least \(D-h_1>\frac{m}{5}\) vertices.
+
+Apply \textbf{Lemma~\ref{lem:boundary-ambient}} to \(F\) with this partition of \(O\), attaching private leaves at each \(v\in O\) to bring its degree to \(q\). It colors the boundary with the prescribed parity of coverage on each \(V_i\). When \(H_i\) is bipartite, add and color the edges of \(F[V_i]\) with both ends on one side, one at a time. At each endpoint at most \(\mu h_1\) edges lie outside \(H_i\), including added leaf edges. Fewer than \(2\mu h_1<q\) colors are forbidden. Each edge inserted changes the number covered by its color on \(V_i\) by two, preserving parity. Let \(J'\) be the resulting colored graph. Every edge in it has an endpoint in \(U\) or in a block of \(O\). Hence
+\begin{equation}\label{eq:partial-size}
+ \frac{e(J')}{q}\le |U|+\frac{m\mu h_1}{q}\le6h_1.
+\end{equation}
+
+In a bipartite block with sides \(A_i,B_i\), the coverage difference \(s_i(c)\) for any color has the parity of \(|A_i|-|B_i|\), by the boundary parity. Its mean is exactly \(|A_i|-|B_i|\). Indeed, \(d_{J'}(v)=q-d_{H_i}(v)\) on both sides and the degree sums in \(H_i\) are equal on the two sides. Apply the balancing lemma with \(U\) covered by every color and with \(S\) and the added leaves together as one further part. The coverage parity on that part is fixed since a matching covers an even total number of vertices and all other part parities are fixed. After balancing, \(s_i(c)=|A_i|-|B_i|\), and the class sizes differ by at most five.
+
+At \(v\in V_i\) prescribe the colors unused at \(v\) in \(J'\). There are \(d_{H_i}(v)\) of them, and at most \(\mu h_1\) colors are omitted there. By \eqref{eq:partial-size}, each class of \(J'\) has at most \(6h_1+5\) edges. Each color is therefore omitted from at most \(12h_1+10\) palettes on a block. In an ordinary block the number of palettes containing the color is even. In a bipartite block \(s_i(c)=|A_i|-|B_i|\) gives equal numbers on the two sides. The walk estimates of \textbf{Lemma~\ref{app:weighted-blocks}} on \(m\) vertices also hold with the smaller order parameter of \(H_i\). Thus \textbf{Lemma~\ref{app:uniform-palette}} colors each \(H_i\). Restricting the combined coloring to \(F\) gives the contradiction. This proves the existence of a \(q\)-edge-coloring of \(T\).
+
+Fix such a coloring. Every color covers all vertices in \(O\), so the number it covers in \(S\) has the parity of \(m\), which equals the parity of \(|S|\) because \(N\) is even. If \(H_0\) is bipartite, insert the edges within its sides as above. Use the balancing lemma once more, with every color covering \(O\) and with \(S\) as its only part. In the bipartite case the same degree-sum calculation gives the required coverage difference. The resulting class sizes differ by at most two. Since they all cover exactly \(m\) vertices outside \(S\), the numbers they cover in \(S\) differ by at most four. The mean is at most \(\frac{|S|\mu h_0}{q}\le6h_0\). Each color is therefore omitted from at most \(6h_0+4\) palettes in \(S\), and each vertex omits at most \(\mu h_0\) colors. Color \(H_0\) by \textbf{Lemma~\ref{app:uniform-palette}}. Each color in this \(q\)-edge-coloring of the \(q\)-regular multigraph \(R\) is a perfect matching.
+
+It remains to check that the same \(D_0\) works for all multiplicities. Let \(\alpha,C\) be as in \textbf{Lemma~\ref{lem:boundary-ambient}}. Write \(\eta(b,L)\) for the tolerance in \textbf{Lemma~\ref{app:uniform-palette}} with \(\beta=b^{\frac{1}{L-1}}\). First choose the tolerance for the partition with \(K=4.1\), then use its deficiency constant \(\zeta_1\) in the partition with \(K=5.5\):
+\begin{align*}
+ \varepsilon_1(b,L)&=\min\left\{\frac{1}{1000},\frac{\alpha}{5},
+                                \frac{\eta(b,L)}{120}\right\},\\
+ \varepsilon_0(b,L)&=\min\left\{\frac{1}{1000},\frac{\zeta_1}{288},
+                      \frac{\alpha}{100},\frac{\eta(b,L)}{144}\right\}.
+\end{align*}
+In particular \(12h_0\le\frac{12\alpha N}{100}<\alpha D\). When \(m\ge\frac{D}{2}\), we have \(N\le12m\), so \(\mu |S|h_0\le\frac{1}{2}\zeta_1\mu m^2\), and \(m\le\frac{1}{2}\zeta_1\mu m^2\) once \(D\) is sufficiently large. Thus the second partition has the required total deficiency. Also \(h_1\le\frac{\alpha m}{5}\le\alpha D\). In the second partition each order parameter exceeds \(\frac{m}{5}\); hence the term \(12h_1\) uses at most half its allowed per-color tolerance. In the first partition the order parameter is at least \(\frac{D}{2}\ge\frac N{12}\), and the term \(6h_0\) uses at most half its tolerance. Both lists of pairs \((b,L)\) are finite and independent of \(\mu\). We can therefore choose one \(D_0\ge\max\{64,C\}\) meeting the palette order thresholds and absorbing the additive constants \(10\) and \(4\) in the respective bounds.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{thm:main}}]
+Take \(n_0=\lceil4D_0\rceil\). A proper \(q\)-edge-coloring implies \eqref{eq:odd-condition} by the matching bound. Conversely, suppose those inequalities hold. An edgeless graph has chromatic index zero. Otherwise \(\mu\ge1\), and \(4q\ge\mu n\) gives \(D=\frac{q}{\mu}\ge\frac{n}{4}\ge D_0\). By \textbf{Lemma~\ref{lem:completion}}, \(G\) lies in a \(q\)-regular loopless multigraph of even order at most \(5D+\frac{19}{4}\), with multiplicity at most \(\mu\) and all odd cuts of size at least \(q\). Apply \textbf{Theorem~\ref{thm:regular}} and restrict its \(q\) perfect matchings to \(G\). Their restrictions color every edge of \(G\), and \(q=\Delta(G)\) colors are necessary.
+\end{proof}
+
+\section{Sharpness of the Degree Bounds}\label{sec:sharpness}
+
+Chen, Folz and Shan used the Petersen graph to construct simple graphs
+showing that their degree bounds are sharp \cite{CFS}. We adapt their
+construction by replacing vertices with complete multigraphs. This lets
+us prescribe the maximum edge multiplicity as well as the maximum degree.
+
+\begin{theorem}\label{thm:sharp-examples}
+For every positive integer $\mu$ and every odd integer $s\geq 3$, set
+$q=\mu s$. There exist finite loopless multigraphs $G$ and $R$ with
+the following properties.
+\begin{enumerate}
+\item $G$ has order $4s+5$, maximum degree $q$, maximum multiplicity
+      $\mu$, and chromatic index $q+1$. It has no $q$-overfull subgraph.
+\item $R$ has order $5s+5$, is $q$-regular, and has maximum multiplicity
+      $\mu$ and chromatic index $q+1$. Every odd cut of $R$ has size
+      at least $q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write the Petersen graph on the vertices $x_i,w_i$ for $i\in\mathbb Z_5$.
+Its outer cycle has edges $x_ix_{i+1}$, its inner cycle has edges
+$w_iw_{i+2}$, and its spokes are the edges $x_iw_i$. Keep each cycle
+edge with multiplicity one and give each spoke multiplicity $q-2$.
+The resulting loopless multigraph $P_q$ is $q$-regular. Its underlying
+simple graph and the two multiplicities are shown in
+\textbf{Figure~\ref{fig:weighted-petersen}}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.04,
+  cycleedge/.style={line width=.65pt},
+  spoke/.style={densely dashed,line width=.85pt},
+  vertex/.style={circle,fill=black,inner sep=1.65pt},
+  every node/.style={font=\small}]
+  \foreach \i in {0,...,4}{
+    \coordinate (x\i) at ({90-72*\i}:2.04);
+    \coordinate (w\i) at ({90-72*\i}:.95);
+  }
+  \draw[cycleedge] (x0)--(x1)--(x2)--(x3)--(x4)--cycle;
+  \draw[cycleedge] (w0)--(w2)--(w4)--(w1)--(w3)--cycle;
+  \foreach \i in {0,...,4}{
+    \draw[spoke] (x\i)--(w\i);
+    \node[vertex] at (x\i) {};
+    \node[vertex] at (w\i) {};
+  }
+  \foreach \i/\p in {0/above,1/right,2/below right,3/below left,4/left}
+    \node[\p] at (x\i) {$x_{\i}$};
+  \foreach \i/\p in {0/above right,1/below right,2/below,3/below,4/below left}
+    \node[\p] at (w\i) {$w_{\i}$};
+\end{tikzpicture}
+\caption{The multigraph $P_q$. Each solid segment represents a single
+cycle edge and each dashed segment represents $q-2$ parallel edges.}
+\label{fig:weighted-petersen}
+\end{figure}
+
+We first verify two properties of $P_q$. For any odd set $U$, an odd
+number of the pairs $\{x_i,w_i\}$ have exactly one vertex in $U$,
+since these pairs partition $V(P_q)$. If there are at least three such
+pairs, their spokes contribute at least $3(q-2)\geq q$ edges to the cut.
+If there is exactly one, at least one of the two cycles meets both $U$
+and its complement. Indeed, a union of whole cycles separates either
+none or all five of the pairs. The cycle meeting both sides contributes
+at least two edges to the cut, in addition to the $q-2$ spokes.
+Thus every odd cut has size at least $q$.
+
+Next, a perfect matching of $P_q$ uses an odd number of spokes, since
+the remaining vertices of the outer cycle must be matched in pairs.
+If it used three spokes, the two remaining indices would differ by
+$\pm1$ on the outer cycle and by $\pm2$ on the inner cycle, which is
+impossible modulo five. Consequently every perfect matching uses
+either one or five spokes, and hence either four or zero cycle edges.
+As $P_q$ has ten cycle edges, its edge set cannot be partitioned into
+perfect matchings. In particular, $P_q$ has no proper $q$-edge-coloring.
+
+We now describe both expansions at once. For
+$I=\{1,2,3,4\}$ or $I=\mathbb Z_5$, replace each $x_i$ with $i\in I$
+by a disjoint copy $B_i$ of $\mu K_s$, the complete graph on $s$ vertices
+with each edge given multiplicity $\mu$. At $x_i$ partition its $q=\mu s$
+incident edges into $s$ sets of size $\mu$, indexed by the vertices of
+$B_i$. For each such edge replace its endpoint $x_i$ by the vertex
+indexing its set. For an edge joining two replaced vertices this rule
+specifies both new endpoints. Denote the resulting graph by $R_I$.
+Every vertex in a block has $\mu(s-1)$ edges inside the block and
+$\mu$ edges leaving it. The other vertices retain their degrees, so
+$R_I$ is $q$-regular. A vertex in a block is incident with at most $\mu$
+edges to any vertex outside the block. Thus the only pairs that could
+have multiplicity greater than $\mu$ are unexpanded pairs $x_i,w_i$.
+
+To prove the odd-cut bound for $R_I$, give each edge of $P_q$ weight
+$\frac{1}{q}$. The weights sum to one at every vertex and to at least
+one on every odd cut. By Edmonds' perfect matching polytope theorem
+\cite{Edmonds}, this vector is a convex combination of incidence
+vectors of perfect matchings of $P_q$. Sample a perfect matching
+according to this combination, so that each edge is selected with
+probability $\frac{1}{q}$.
+
+The edges within each $B_i$ can be partitioned into $q$ matchings,
+with exactly $\mu$ of them missing each vertex of $B_i$ and each
+missing precisely one vertex. To see this, label the vertices by
+$\mathbb Z_s$ and partition the parallel edges into $\mu$ copies
+of $K_s$. In one copy, for each $z\in\mathbb Z_s$ take the matching
+whose edges are the pairs $\{z+j,z-j\}$ for
+$1\leq j\leq\frac{s-1}{2}$. It misses only $z$, and an edge belongs
+to exactly one such matching since its endpoints have a unique
+midpoint in $\mathbb Z_s$.
+
+For each $u\in B_i$, put the $\mu$ edges leaving $B_i$ at $u$ in
+bijection with the $\mu$ internal matchings missing $u$. The sampled
+perfect matching of $P_q$ selects exactly one edge incident with each
+$x_i$. In $R_I$ retain that edge with its new endpoint and insert its
+corresponding internal matching. This gives a perfect matching of
+$R_I$. Each external edge retains its probability $\frac{1}{q}$, and
+each internal edge is selected precisely when the unique external edge
+corresponding to its matching is selected. Hence every edge of $R_I$
+has probability $\frac{1}{q}$. Every perfect matching meets each odd
+cut. Taking expectations shows that every odd cut of $R_I$ has size
+at least $q$.
+
+If $R_I$ had a proper $q$-edge-coloring, each color class would be a
+perfect matching, since $R_I$ is $q$-regular. Each class would then
+meet the cut of every odd block $B_i$. Exactly $q$ edges leave each
+block, so each color would occur exactly once on that cut. Deleting
+the internal edges of the blocks and identifying the vertices of each
+$B_i$ to $x_i$ would therefore give a proper $q$-edge-coloring of
+$P_q$. This contradicts the preceding matching count.
+
+For the first assertion take $I=\{1,2,3,4\}$ and delete $x_0$ from
+$R_I$ to obtain $G$. The deletion removes the only spoke whose
+multiplicity could exceed $\mu$. Internal block edges have multiplicity
+$\mu$, and $w_1$, which was not adjacent to $x_0$, still has degree $q$.
+Thus $G$ has maximum multiplicity $\mu$, maximum degree $q$, and order
+$n=4s+5$. For each odd $U\subseteq V(G)$ the cut bound in $R_I$ yields
+\[
+  2e_G(U)=q|U|-|\partial_{R_I}U|\leq q(|U|-1).
+\]
+The degree bound handles even sets, so $G$ has no $q$-overfull subgraph.
+Since $R_I$ was regular of order $n+1$ and the deletion removes $q$
+edges, $e(G)=\frac{q(n-1)}{2}$. In a proper $q$-edge-coloring of $G$,
+each of its $q$ color classes would have exactly $\frac{n-1}{2}$
+edges and would miss a unique vertex. The number of colors missing at
+$v$ would be $q-d_G(v)$, the number of edges joining $x_0$ to $v$ in
+$R_I$. Assign these colors bijectively to those edges. A color is
+missing at only one vertex, so it would be used exactly once at
+$x_0$, extending the coloring to $R_I$. This contradiction proves
+$\chi'(G)>q$.
+
+For the second assertion take $I=\mathbb Z_5$ and put $R=R_I$.
+All the outer vertices have been replaced, so $R$ has order $5s+5$
+and maximum multiplicity $\mu$. We have already proved that its odd
+cuts have size at least $q$ and $\chi'(R)>q$. The odd-cut bound gives
+$2e_R(U)\leq q(|U|-1)$ on odd sets just as for $G$. The
+Goldberg--Seymour theorem \cite{GS} now gives chromatic index at most
+$q+1$ for both multigraphs, proving the two equalities.
+\end{proof}
+
+For each fixed $\mu$, as $s$ tends to infinity through odd integers the
+two degree ratios satisfy
+\[
+ \frac{\Delta(G)}{\mu|V(G)|}=\frac{s}{4s+5}\longrightarrow\frac{1}{4},
+ \qquad
+ \frac{\Delta(R)}{\mu|V(R)|}=\frac{s}{5s+5}\longrightarrow\frac{1}{5}.
+\]
+Thus any smaller coefficient admits counterexamples of arbitrarily
+large order, even when the maximum multiplicity is fixed.
+
+\section*{Acknowledgement}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\section*{Declaration on the Use of Generative AI}
+We used ChatGPT to assist with the exploration of some proof strategies and calculations and with auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible inconsistencies or gaps.
+
+\begingroup
+\small
+\setlength{\bibsep}{3pt plus .3pt minus .3pt}
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\begin{thebibliography}{SSTF12}
+\bibitem[CFS26]{CFS}
+G.~Chen, F.~Folz and S.~Shan,
+\emph{A sharp form of the overfull conjecture},
+\href{https://arxiv.org/abs/2611.32763v2}{arXiv:2611.32763v2}, 2026.
+
+\bibitem[CJZ25]{GS}
+G.~Chen, G.~Jing and W.~Zang,
+\emph{Proof of the Goldberg--Seymour conjecture on edge-colorings of multigraphs},
+\href{https://doi.org/10.1007/s10878-025-01348-6}{J. Comb. Optim. \textbf{50} (2025), article 23}.
+
+\bibitem[CH86]{CH}
+A.~G.~Chetwynd and A.~J.~W.~Hilton,
+\emph{Star multigraphs with three vertices of maximum degree},
+Math. Proc. Cambridge Philos. Soc. \textbf{100} (1986), 303--317.
+
+\bibitem[Edm65]{Edmonds}
+J.~Edmonds,
+\emph{Maximum matching and a polyhedron with \(0,1\)-vertices},
+\href{https://doi.org/10.6028/jres.069B.013}{J. Res. Nat. Bur. Standards Sect. B \textbf{69B} (1965), 125--130}.
+
+\bibitem[FF90]{FF}
+H.~Fleischner and A.~Frank,
+\emph{On circuit decomposition of planar Eulerian graphs},
+\href{https://doi.org/10.1016/0095-8956(90)90080-J}{J. Combin. Theory Ser. B \textbf{50} (1990), 245--253}.
+
+\bibitem[Hoe63]{Hoeffding}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables},
+\href{https://doi.org/10.1080/01621459.1963.10500830}{J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30}.
+
+\bibitem[McD89]{McDiarmid}
+C.~McDiarmid, \emph{On the method of bounded differences},
+in \href{https://doi.org/10.1017/CBO9781107359949.008}{Surveys in Combinatorics, 1989},
+London Math. Soc. Lecture Note Ser. \textbf{141}, Cambridge University Press, 1989, 148--188.
+
+\bibitem[PS25]{PS}
+M.~J.~Plantholt and S.~Shan,
+\emph{On the multigraph overfull conjecture},
+\href{https://doi.org/10.1002/jgt.23221}{J. Graph Theory \textbf{109} (2025), 226--236}.
+
+\bibitem[SSTF12]{Stiebitz}
+M.~Stiebitz, D.~Scheide, B.~Toft and L.~M.~Favrholdt,
+\emph{Graph Edge Coloring: Vizing's Theorem and Goldberg's Conjecture},
+John Wiley \& Sons, 2012.
+\end{thebibliography}
+\endgroup
+\end{document}
