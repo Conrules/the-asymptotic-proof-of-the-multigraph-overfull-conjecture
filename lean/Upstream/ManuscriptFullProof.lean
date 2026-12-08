@@ -1,0 +1,23 @@
+import Upstream.ManuscriptBoundaryProof
+import Upstream.ManuscriptPaletteProof
+
+/-! The large-order theorem with the manuscript's palette and boundary
+arguments checked together. -/
+
+namespace Stiebitz
+
+theorem regularLarge_manuscript_replayed : RegularLargeTheorem :=
+  regularLarge_of_partition_inputs goldbergSeymour_bound boundaryAmbient_theorem
+    uniformMultiplicityPalette_manuscript outsideBoundaryExtension_theorem seedPaletteExtension_theorem
+
+theorem quarterDensity_manuscript_replayed : QuarterDensityTheorem :=
+  quarterDensity_of_completion_and_regular boundedCompletion_theorem regularLarge_manuscript_replayed
+
+theorem stiebitzLarge_manuscript_replayed : StiebitzLargeTheorem :=
+  stiebitzLarge_of_quarterDensity quarterDensity_manuscript_replayed
+
+#audit_mathlib_axioms regularLarge_manuscript_replayed
+#audit_mathlib_axioms quarterDensity_manuscript_replayed
+#audit_mathlib_axioms stiebitzLarge_manuscript_replayed
+
+end Stiebitz
